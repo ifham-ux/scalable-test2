@@ -1,0 +1,10 @@
+{
+  "run_id": "0b3f3baf5d3145e5b9a0495ce38ae862",
+  "scenario_count": 100,
+  "concurrency": 1,
+  "warmup": 5,
+  "started_epoch_ns": 1796647561215339200,
+  "ended_epoch_ns": 1796647571047661400,
+  "elapsed_seconds": 9.832317900001726,
+  "raw_csv": "results\\replacement-a1\\0b3f3baf5d3145e5b9a0495ce38ae862-raw.csv"
+}

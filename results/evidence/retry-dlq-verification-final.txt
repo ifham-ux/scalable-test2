@@ -1,0 +1,12 @@
+Live retry and dead-letter verification
+Status: PASS (current full-suite live run)
+Evidence JSON: results/evidence/retry-dlq-verification.json
+Test output: results/evidence/full-test-suite-final.txt
+
+The latest RUN_LIVE_INTEGRATION=1 full pytest run passed the isolated test tests/test_live_retry_dlq.py::test_live_retry_then_dead_letter. The test generated unique run/order ID 02c8480f69e7453c9a146f3fffdaa251 and used unique exclusive, auto-delete exchanges and queues prefixed it.02c8480f69e7453c9a146f3fffdaa251.
+
+Observed lifecycle: first attempt had x-app-retry-count 0; retry queue was observed nonempty; second attempt had retry count 1; the message appeared in the isolated DLQ with retry count 1 and x-death records for retry-queue expiry and rejection from the isolated main queue. The test acknowledged the DLQ copy and verified all three isolated queues had zero messages. Test success also indicates the checks in the JSON all passed.
+
+The test did not purge or consume the shared project queues. It uses a live broker; separate mock tests only verify the consumer's retry decision and are not the basis for this PASS.
+
+Note: the existing retry-dlq-verification.json was refreshed by this latest test run. Earlier retry evidence remains in retry-dlq-verification.txt; this file records the current JSON run and ID.

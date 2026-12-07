@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-07T12:45:48.397669+00:00",
+  "run_id": "evidence-df9631d985544ea38ecb85c9be3bcf11",
+  "order_id": "trace-log-66b1e14f1a6d4011af9185fab292770d",
+  "http_url": "http://127.0.0.1:5001/orders",
+  "consumer_jsonl_path": "results\\evidence\\consumer-observations-final.jsonl",
+  "consumer_stdout_log_path": "results\\evidence\\consumer-stdout-final.jsonl",
+  "stdout_json_log_captured": true,
+  "http": {
+    "status_code": 202,
+    "body": {
+      "order_id": "trace-log-66b1e14f1a6d4011af9185fab292770d",
+      "status": "accepted"
+    }
+  },
+  "consumer_completion_jsonl_record": {
+    "order_id": "trace-log-66b1e14f1a6d4011af9185fab292770d",
+    "run_id": "evidence-df9631d985544ea38ecb85c9be3bcf11",
+    "published_at_epoch_ns": 1796647548529662200,
+    "consumer_start_epoch_ns": 1796647548534015400,
+    "consumer_completion_epoch_ns": 1796647548534355900,
+    "consumer_processing_duration_ns": 339200,
+    "trace_id": "c23028d256afb6f440af7af2d50ffd16",
+    "status": "completed"
+  },
+  "consumer_stdout_json_log_record": {
+    "raw_line": "{\"timestamp\": \"2026-12-07T12:45:48.534505+00:00\", \"level\": \"INFO\", \"logger\": \"notification-service\", \"message\": \"notification processed\", \"trace_id\": \"c23028d256afb6f440af7af2d50ffd16\", \"span_id\": \"9aa88a613de4d70c\", \"order_id\": \"trace-log-66b1e14f1a6d4011af9185fab292770d\", \"measurement\": {\"order_id\": \"trace-log-66b1e14f1a6d4011af9185fab292770d\", \"run_id\": \"evidence-df9631d985544ea38ecb85c9be3bcf11\", \"published_at_epoch_ns\": 1796647548529662200, \"consumer_start_epoch_ns\": 1796647548534015400, \"consumer_completion_epoch_ns\": 1796647548534355900, \"consumer_processing_duration_ns\": 339200, \"trace_id\": \"c23028d256afb6f440af7af2d50ffd16\", \"status\": \"completed\"}}",
+    "parsed": {
+      "timestamp": "2026-12-07T12:45:48.534505+00:00",
+      "level": "INFO",
+      "logger": "notification-service",
+      "message": "notification processed",
+      "trace_id": "c23028d256afb6f440af7af2d50ffd16",
+      "span_id": "9aa88a613de4d70c",
+      "order_id": "trace-log-66b1e14f1a6d4011af9185fab292770d",
+      "measurement": {
+        "order_id": "trace-log-66b1e14f1a6d4011af9185fab292770d",
+        "run_id": "evidence-df9631d985544ea38ecb85c9be3bcf11",
+        "published_at_epoch_ns": 1796647548529662200,
+        "consumer_start_epoch_ns": 1796647548534015400,
+        "consumer_completion_epoch_ns": 1796647548534355900,
+        "consumer_processing_duration_ns": 339200,
+        "trace_id": "c23028d256afb6f440af7af2d50ffd16",
+        "status": "completed"
+      }
+    }
+  },
+  "jaeger": {
+    "trace_id": "c23028d256afb6f440af7af2d50ffd16",
+    "spans": [
+      {
+        "trace_id": "c23028d256afb6f440af7af2d50ffd16",
+        "span_id": "9aa88a613de4d70c",
+        "parent_span_id": "1d8f215dcd5523e7",
+        "name": "process_notification",
+        "service_name": "notification-service",
+        "span_kind": "consumer"
+      },
+      {
+        "trace_id": "c23028d256afb6f440af7af2d50ffd16",
+        "span_id": "1d8f215dcd5523e7",
+        "parent_span_id": "59301e9ed1bcb1c0",
+        "name": "publish_order_created",
+        "service_name": "order-service",
+        "span_kind": "producer"
+      },
+      {
+        "trace_id": "c23028d256afb6f440af7af2d50ffd16",
+        "span_id": "59301e9ed1bcb1c0",
+        "parent_span_id": null,
+        "name": "POST /orders",
+        "service_name": "order-service",
+        "span_kind": "server"
+      }
+    ]
+  },
+  "trace_id_match_consumer_jsonl_vs_jaeger": true,
+  "consumer_span_id": "9aa88a613de4d70c",
+  "stdout_log_trace_id_match_jaeger": true,
+  "stdout_log_span_id_match_jaeger_consumer": true,
+  "expected_spans": {
+    "server": true,
+    "producer": true,
+    "consumer": true
+  },
+  "parent_relationships": {
+    "producer_child_of_server": true,
+    "consumer_child_of_producer": true
+  }
+}

@@ -1,0 +1,31 @@
+Replacement benchmark A@1
+Status: PASS
+Run ID: 0b3f3baf5d3145e5b9a0495ce38ae862
+Configuration: 100 measured HTTP requests, concurrency 1, 5 warm-up requests (excluded), 30 s consumer completion timeout.
+Environment: Windows 11 build 26200; Python 3.14.7; Pika 1.5.1; RabbitMQ 3.13 management image; Jaeger 1.62.0. Hardware details were not collected.
+Endpoint: http://127.0.0.1:5001/orders (controlled corrected producer).
+
+Collection validation:
+- 100 raw rows, all HTTP 202.
+- 100 completed consumer observations for this run ID.
+- 100 unique measured order IDs; exact raw/observation order ID set match.
+- No warm-up requests in raw CSV. Five warm-up records and one separate trace-correlation record in isolated observation JSONL were excluded by run ID.
+- Queueing and end-to-end arithmetic match raw timestamps for every row; all durations positive.
+- Run elapsed window: 9.832317900001726 s; throughput: 10.170541780385523 messages/s (window includes HTTP requests and consumer completion polling).
+- HTTP success 100%; consumer completion 100%; explicit message failures 0%; incomplete 0.
+
+Nearest-rank percentile results; all latency values below are nanoseconds, n=100:
+HTTP latency: P50 94637650; P90 113330400; P95 121560100; P99 136767200.
+Queueing delay: P50 1853700; P90 2694100; P95 2892100; P99 3688300.
+Consumer processing duration: P50 154400; P90 228700; P95 257200; P99 350500.
+End-to-end asynchronous latency: P50 2005700; P90 2859900; P95 3066200; P99 3907100.
+
+Definitions: queueing delay = consumer start epoch - application publish-call initiation epoch; processing duration = same-process time.perf_counter_ns completion-start; end-to-end = consumer completion epoch - application publish-call initiation epoch. The publication timestamp is assigned immediately before basic_publish, after connection and topology setup. It is not broker confirmation/persistence time. Epoch differences require synchronized producer/consumer clocks.
+
+The pre-existing shared DLQ message was not touched. Post-run Management API snapshot: main queue ready=0/unacked=0/consumers=1; retry ready=0/unacked=0/consumers=0; DLQ ready=1/unacked=0/consumers=0.
+
+Raw CSV: results/replacement-a1/0b3f3baf5d3145e5b9a0495ce38ae862-raw.csv
+Metadata: results/replacement-a1/0b3f3baf5d3145e5b9a0495ce38ae862-metadata.json
+Analysis: results/replacement-a1/analysis/benchmark-summary.json, benchmark-results.csv, latency-distribution.png, benchmark-analysis.md
+
+Limitations: one A@1 run only; scenarios B/C were not run. This does not support workload comparison or claims of improved efficiency. Consumer processing remains a validation stub, not real notification delivery. Throughput includes consumer completion wait. Cross-process measurements assume synchronized clocks. Hardware details were not recorded.

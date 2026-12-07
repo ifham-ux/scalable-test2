@@ -1,0 +1,74 @@
+{
+  "row_count": 200,
+  "input_files": [
+    "results\\4a6f174ec8554dff8b1e4d65f6fbd42f-raw.csv",
+    "results\\f4fff1ecbc71482ba02230ac9f83b4f5-raw.csv"
+  ],
+  "http_success_rate": 1.0,
+  "consumer_completion_rate": 1.0,
+  "message_failure_rate": 0.0,
+  "explicit_failure_count": 0,
+  "incomplete_count": 0,
+  "throughput_messages_per_second": 12.802585016029543,
+  "throughput_by_run": [
+    {
+      "run_id": "4a6f174ec8554dff8b1e4d65f6fbd42f",
+      "message_count": 100,
+      "elapsed_seconds": 7.92843830000038,
+      "throughput_messages_per_second": 12.612824394432787
+    },
+    {
+      "run_id": "f4fff1ecbc71482ba02230ac9f83b4f5",
+      "message_count": 100,
+      "elapsed_seconds": 7.693406800000048,
+      "throughput_messages_per_second": 12.998142773367888
+    }
+  ],
+  "percentile_method": "nearest-rank: sorted[x], x=ceil(p*n)-1",
+  "metrics": {
+    "http_latency_ns": {
+      "sample_count": 200,
+      "min": 59465800,
+      "max": 113660600,
+      "mean": 77910809.5,
+      "median_p50": 74980550.0,
+      "p90": 96121700,
+      "p95": 100813400,
+      "p99": 107193200,
+      "standard_deviation": 12781869.295466594
+    },
+    "queueing_delay_ns": {
+      "sample_count": 200,
+      "min": 10877400,
+      "max": 30699000,
+      "mean": 16119107.5,
+      "median_p50": 14937450.0,
+      "p90": 21352600,
+      "p95": 23664400,
+      "p99": 28616300,
+      "standard_deviation": 3943838.9673509398
+    },
+    "consumer_processing_duration_ns": {
+      "sample_count": 200,
+      "min": 62900,
+      "max": 211900,
+      "mean": 75781.5,
+      "median_p50": 70750.0,
+      "p90": 86900,
+      "p95": 97900,
+      "p99": 128100,
+      "standard_deviation": 15856.016968980672
+    },
+    "end_to_end_latency_ns": {
+      "sample_count": 200,
+      "min": 10955900,
+      "max": 30797200,
+      "mean": 16195224,
+      "median_p50": 15006400.0,
+      "p90": 21428100,
+      "p95": 23749200,
+      "p99": 28828400,
+      "standard_deviation": 3948872.387159956
+    }
+  }
+}

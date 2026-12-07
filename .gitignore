@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.coverage
+.coverage.*
+.venv/
+venv/
+*.py[cod]
+.env
+pytest-cache-files-j_i8y876
+pytest-cache-files-sp70q76d

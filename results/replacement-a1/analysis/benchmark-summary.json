@@ -1,0 +1,67 @@
+{
+  "row_count": 100,
+  "input_files": [
+    "results\\replacement-a1\\0b3f3baf5d3145e5b9a0495ce38ae862-raw.csv"
+  ],
+  "http_success_rate": 1.0,
+  "consumer_completion_rate": 1.0,
+  "message_failure_rate": 0.0,
+  "explicit_failure_count": 0,
+  "incomplete_count": 0,
+  "throughput_messages_per_second": 10.170541780385523,
+  "throughput_by_run": [
+    {
+      "run_id": "0b3f3baf5d3145e5b9a0495ce38ae862",
+      "message_count": 100,
+      "elapsed_seconds": 9.832317900001726,
+      "throughput_messages_per_second": 10.170541780385523
+    }
+  ],
+  "percentile_method": "nearest-rank: sorted[x], x=ceil(p*n)-1",
+  "metrics": {
+    "http_latency_ns": {
+      "sample_count": 100,
+      "min": 80062600,
+      "max": 141258400,
+      "mean": 97997924,
+      "median_p50": 94637650.0,
+      "p90": 113330400,
+      "p95": 121560100,
+      "p99": 136767200,
+      "standard_deviation": 11654727.414846204
+    },
+    "queueing_delay_ns": {
+      "sample_count": 100,
+      "min": 1108900,
+      "max": 4119100,
+      "mean": 1903647,
+      "median_p50": 1853700.0,
+      "p90": 2694100,
+      "p95": 2892100,
+      "p99": 3688300,
+      "standard_deviation": 560125.408478523
+    },
+    "consumer_processing_duration_ns": {
+      "sample_count": 100,
+      "min": 95400,
+      "max": 375100,
+      "mean": 166811,
+      "median_p50": 154400.0,
+      "p90": 228700,
+      "p95": 257200,
+      "p99": 350500,
+      "standard_deviation": 53017.3173442776
+    },
+    "end_to_end_latency_ns": {
+      "sample_count": 100,
+      "min": 1217300,
+      "max": 4249900,
+      "mean": 2071373,
+      "median_p50": 2005700.0,
+      "p90": 2859900,
+      "p95": 3066200,
+      "p99": 3907100,
+      "standard_deviation": 576532.0893685946
+    }
+  }
+}

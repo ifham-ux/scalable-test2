@@ -1,0 +1,24 @@
+{
+  "captured_at": "2026-12-07T10:31:57.242282+00:00",
+  "queues": {
+    "order_notifications": {
+      "messages": 0,
+      "consumers": 1,
+      "messages_ready": 0,
+      "messages_unacknowledged": 0
+    },
+    "order_notifications.retry.5s": {
+      "messages": 0,
+      "consumers": 0,
+      "messages_ready": 0,
+      "messages_unacknowledged": 0
+    },
+    "order_notifications.dlq": {
+      "messages": 1,
+      "consumers": 0,
+      "messages_ready": 1,
+      "messages_unacknowledged": 0
+    }
+  },
+  "available": true
+}

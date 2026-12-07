@@ -1,0 +1,1165 @@
+{
+  "available": true,
+  "traces": [
+    {
+      "trace_id": "1a45c7d9e15d70088b45daa3de72592d",
+      "spans": [
+        {
+          "trace_id": "1a45c7d9e15d70088b45daa3de72592d",
+          "span_id": "e2cb3c2d2d42a400",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "1a45c7d9e15d70088b45daa3de72592d",
+          "span_id": "09aeb1ed196d12d3",
+          "parent_span_id": "e2cb3c2d2d42a400",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "1a45c7d9e15d70088b45daa3de72592d",
+          "span_id": "3f0332489ba0e418",
+          "parent_span_id": "09aeb1ed196d12d3",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "c153e82c119fa9a1fcb60bafd2a42f03",
+      "spans": [
+        {
+          "trace_id": "c153e82c119fa9a1fcb60bafd2a42f03",
+          "span_id": "391d305012154cf0",
+          "parent_span_id": "f0dc9d61a797d4c1",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "c153e82c119fa9a1fcb60bafd2a42f03",
+          "span_id": "f0dc9d61a797d4c1",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "c153e82c119fa9a1fcb60bafd2a42f03",
+          "span_id": "8be4278117b2bcf0",
+          "parent_span_id": "391d305012154cf0",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "fdcf77ed19edcb6889e20ede15703374",
+      "spans": [
+        {
+          "trace_id": "fdcf77ed19edcb6889e20ede15703374",
+          "span_id": "4cf02b0fff52ad67",
+          "parent_span_id": "d645720a3bc24378",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "fdcf77ed19edcb6889e20ede15703374",
+          "span_id": "d645720a3bc24378",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "fdcf77ed19edcb6889e20ede15703374",
+          "span_id": "7be62ee3dc7f818d",
+          "parent_span_id": "4cf02b0fff52ad67",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "7150098b894eabcb14822bb3dcdcda30",
+      "spans": [
+        {
+          "trace_id": "7150098b894eabcb14822bb3dcdcda30",
+          "span_id": "4b927012e6a5b28a",
+          "parent_span_id": "4d8f0194aa3303d3",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "7150098b894eabcb14822bb3dcdcda30",
+          "span_id": "4d8f0194aa3303d3",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "7150098b894eabcb14822bb3dcdcda30",
+          "span_id": "26cddcbe5811824a",
+          "parent_span_id": "4b927012e6a5b28a",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "e8b2754b4b2f917c58be508be928e60a",
+      "spans": [
+        {
+          "trace_id": "e8b2754b4b2f917c58be508be928e60a",
+          "span_id": "bc213ba77733decf",
+          "parent_span_id": "7df041d8a121b6a5",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "e8b2754b4b2f917c58be508be928e60a",
+          "span_id": "7df041d8a121b6a5",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "e8b2754b4b2f917c58be508be928e60a",
+          "span_id": "b6714242fe81f98f",
+          "parent_span_id": "bc213ba77733decf",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "4630dccda8cf49b3ea9dd02d37b24957",
+      "spans": [
+        {
+          "trace_id": "4630dccda8cf49b3ea9dd02d37b24957",
+          "span_id": "8e789c6663f76cc2",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "4630dccda8cf49b3ea9dd02d37b24957",
+          "span_id": "c95719289492ed64",
+          "parent_span_id": "0e533f18f66c64a3",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "4630dccda8cf49b3ea9dd02d37b24957",
+          "span_id": "0e533f18f66c64a3",
+          "parent_span_id": "8e789c6663f76cc2",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "a3d51c08139031627a6f23516455d2a0",
+      "spans": [
+        {
+          "trace_id": "a3d51c08139031627a6f23516455d2a0",
+          "span_id": "512bfb5db070c868",
+          "parent_span_id": "6f417815ce696497",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "a3d51c08139031627a6f23516455d2a0",
+          "span_id": "6f417815ce696497",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "a3d51c08139031627a6f23516455d2a0",
+          "span_id": "cbd60b4b12d3887c",
+          "parent_span_id": "512bfb5db070c868",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "468a8ae9740dbbe0ebb61490f3c08100",
+      "spans": [
+        {
+          "trace_id": "468a8ae9740dbbe0ebb61490f3c08100",
+          "span_id": "4789775c6292035c",
+          "parent_span_id": "5ff17eebbdf80583",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "468a8ae9740dbbe0ebb61490f3c08100",
+          "span_id": "27fd5de4862bb648",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "468a8ae9740dbbe0ebb61490f3c08100",
+          "span_id": "5ff17eebbdf80583",
+          "parent_span_id": "27fd5de4862bb648",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "757433da4c03187f057aad36c01288e6",
+      "spans": [
+        {
+          "trace_id": "757433da4c03187f057aad36c01288e6",
+          "span_id": "f8c5b278a38eb393",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "757433da4c03187f057aad36c01288e6",
+          "span_id": "64a91a990863e590",
+          "parent_span_id": "f8c5b278a38eb393",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "757433da4c03187f057aad36c01288e6",
+          "span_id": "6c32611403542c76",
+          "parent_span_id": "64a91a990863e590",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "3a14ffe333a69e0cf21ef9b91ef0e4d6",
+      "spans": [
+        {
+          "trace_id": "3a14ffe333a69e0cf21ef9b91ef0e4d6",
+          "span_id": "70b5adc4a5fcf4f3",
+          "parent_span_id": "93269310f923a4cb",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "3a14ffe333a69e0cf21ef9b91ef0e4d6",
+          "span_id": "93269310f923a4cb",
+          "parent_span_id": "703387192caa2498",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "3a14ffe333a69e0cf21ef9b91ef0e4d6",
+          "span_id": "703387192caa2498",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "a194d6c5244df62d80c5b3524996cc3a",
+      "spans": [
+        {
+          "trace_id": "a194d6c5244df62d80c5b3524996cc3a",
+          "span_id": "754d57a66a705d69",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "a194d6c5244df62d80c5b3524996cc3a",
+          "span_id": "42fd8c9f64db413c",
+          "parent_span_id": "754d57a66a705d69",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "a194d6c5244df62d80c5b3524996cc3a",
+          "span_id": "acc0967c83f6b6a0",
+          "parent_span_id": "42fd8c9f64db413c",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "73f1e2c2a40acfa5d1e195be81cd8397",
+      "spans": [
+        {
+          "trace_id": "73f1e2c2a40acfa5d1e195be81cd8397",
+          "span_id": "ffc086eff2268763",
+          "parent_span_id": "fb74ed4936fd93eb",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "73f1e2c2a40acfa5d1e195be81cd8397",
+          "span_id": "fb74ed4936fd93eb",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "73f1e2c2a40acfa5d1e195be81cd8397",
+          "span_id": "27e8ef037eb66bbc",
+          "parent_span_id": "ffc086eff2268763",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "02cc84d023fa947b8ccc3796ef898afe",
+      "spans": [
+        {
+          "trace_id": "02cc84d023fa947b8ccc3796ef898afe",
+          "span_id": "72aab40cf8df5757",
+          "parent_span_id": "81ed88730595538d",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "02cc84d023fa947b8ccc3796ef898afe",
+          "span_id": "81ed88730595538d",
+          "parent_span_id": "b381edfaa8d39545",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "02cc84d023fa947b8ccc3796ef898afe",
+          "span_id": "b381edfaa8d39545",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "1dde2bf0bb943d4db132580d3f6a98b3",
+      "spans": [
+        {
+          "trace_id": "1dde2bf0bb943d4db132580d3f6a98b3",
+          "span_id": "c6a8263b029abca9",
+          "parent_span_id": "eb34a4ab4c6297bf",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "1dde2bf0bb943d4db132580d3f6a98b3",
+          "span_id": "eb34a4ab4c6297bf",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "1dde2bf0bb943d4db132580d3f6a98b3",
+          "span_id": "0944396fde1a3776",
+          "parent_span_id": "c6a8263b029abca9",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "1e875cc3c9b79e4f7bca9c246bae39f8",
+      "spans": [
+        {
+          "trace_id": "1e875cc3c9b79e4f7bca9c246bae39f8",
+          "span_id": "6b7dd051a4575821",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "1e875cc3c9b79e4f7bca9c246bae39f8",
+          "span_id": "dac180b8752c0dec",
+          "parent_span_id": "981e381bc50e1e0d",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "1e875cc3c9b79e4f7bca9c246bae39f8",
+          "span_id": "981e381bc50e1e0d",
+          "parent_span_id": "6b7dd051a4575821",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "dec6d4e036d83f368ee28fbbb5f7dd09",
+      "spans": [
+        {
+          "trace_id": "dec6d4e036d83f368ee28fbbb5f7dd09",
+          "span_id": "57584208c1cfbfd5",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "dec6d4e036d83f368ee28fbbb5f7dd09",
+          "span_id": "33c4d3c492578942",
+          "parent_span_id": "39773ea18070a6ba",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "dec6d4e036d83f368ee28fbbb5f7dd09",
+          "span_id": "39773ea18070a6ba",
+          "parent_span_id": "57584208c1cfbfd5",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "4286c8bb5a22de286421e6bba1f26979",
+      "spans": [
+        {
+          "trace_id": "4286c8bb5a22de286421e6bba1f26979",
+          "span_id": "9b63de3c05051379",
+          "parent_span_id": "8fc40b32e6a1147d",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "4286c8bb5a22de286421e6bba1f26979",
+          "span_id": "8fc40b32e6a1147d",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "4286c8bb5a22de286421e6bba1f26979",
+          "span_id": "b30d738b8af56f63",
+          "parent_span_id": "9b63de3c05051379",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "2b55bdd44f4a75047c7e2ef0999ac0c7",
+      "spans": [
+        {
+          "trace_id": "2b55bdd44f4a75047c7e2ef0999ac0c7",
+          "span_id": "49252f50fc16b841",
+          "parent_span_id": "2d0b2428221e7f2c",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "2b55bdd44f4a75047c7e2ef0999ac0c7",
+          "span_id": "26cc6aff398fb702",
+          "parent_span_id": "49252f50fc16b841",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "2b55bdd44f4a75047c7e2ef0999ac0c7",
+          "span_id": "2d0b2428221e7f2c",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "5d3a9898ddbd8e21d6dfe3abb0719475",
+      "spans": [
+        {
+          "trace_id": "5d3a9898ddbd8e21d6dfe3abb0719475",
+          "span_id": "c2cf448d04467e0e",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "5d3a9898ddbd8e21d6dfe3abb0719475",
+          "span_id": "461b5c8d030cb824",
+          "parent_span_id": "c2cf448d04467e0e",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "5d3a9898ddbd8e21d6dfe3abb0719475",
+          "span_id": "bb90db9093de34fa",
+          "parent_span_id": "461b5c8d030cb824",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    },
+    {
+      "trace_id": "e6cc65f9a5431cfa0eea35f97e035672",
+      "spans": [
+        {
+          "trace_id": "e6cc65f9a5431cfa0eea35f97e035672",
+          "span_id": "84ac8eadd4529ff7",
+          "parent_span_id": "eea550a2d43d4a56",
+          "name": "process_notification",
+          "service_name": "notification-service",
+          "span_kind": "consumer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "e6cc65f9a5431cfa0eea35f97e035672",
+          "span_id": "eea550a2d43d4a56",
+          "parent_span_id": "77e6438738bcfdf9",
+          "name": "publish_order_created",
+          "service_name": "order-service",
+          "span_kind": "producer",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        },
+        {
+          "trace_id": "e6cc65f9a5431cfa0eea35f97e035672",
+          "span_id": "77e6438738bcfdf9",
+          "parent_span_id": null,
+          "name": "POST /orders",
+          "service_name": "order-service",
+          "span_kind": "server",
+          "status_code": null,
+          "exception_event": false,
+          "error": false
+        }
+      ],
+      "checks": {
+        "expected_span_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "service_names": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "span_kinds": {
+          "server": true,
+          "producer": true,
+          "consumer": true
+        },
+        "producer_child_of_server": true,
+        "consumer_child_of_producer": true,
+        "trace_id_matches_consumer_log": true
+      }
+    }
+  ]
+}

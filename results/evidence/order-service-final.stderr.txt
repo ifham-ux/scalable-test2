@@ -1,0 +1,2 @@
+D:\codes\testing\scalable-observability\order_service.py:29: DeprecationWarning: BlockingConnection is deprecated and will be removed in Pika 2.0. Use Connection instead, which runs its own IOLoop on a background thread and provides a thread-safe blocking API that does not stall heartbeats on slow message processing. See https://pika.github.io/pika/latest/modules/adapters/thread_safe/
+  connection = pika.BlockingConnection(rabbit_parameters())

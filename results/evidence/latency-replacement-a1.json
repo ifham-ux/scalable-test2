@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "verified_at_utc": "2026-12-07T12:47:15.353881+00:00",
+  "scenario": {
+    "measured_messages": 100,
+    "concurrency": 1,
+    "warmup_requests": 5,
+    "scenario_b_or_c_run": false
+  },
+  "run_id": "0b3f3baf5d3145e5b9a0495ce38ae862",
+  "http_url": "http://127.0.0.1:5001/orders",
+  "command": ".venv\\Scripts\\python.exe -m benchmark.run_benchmark --url http://127.0.0.1:5001/orders --scenario A --count 100 --concurrency 1 --warmup 5 --timeout 30 --observations results/evidence/consumer-observations-final.jsonl --output-dir results/replacement-a1",
+  "processes": {
+    "producer_port": 5001,
+    "controlled_consumer_stdout": "results/evidence/consumer-stdout-final.jsonl",
+    "controlled_consumer_observations": "results/evidence/consumer-observations-final.jsonl",
+    "consumer_restarted": true,
+    "restart_safety_basis": "Before stopping the old consumer, RabbitMQ Management API showed main queue ready=0, unacknowledged=0, one consumer; retry ready=0; DLQ ready=1. The durable main queue remained in place. After old consumer exit, RabbitMQ showed consumer count=0. The pre-existing DLQ message was not read, purged, or deleted."
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7",
+    "pika": "1.5.1",
+    "rabbitmq_image": "rabbitmq:3.13-management",
+    "jaeger_image": "jaegertracing/all-in-one:1.62.0",
+    "hardware_details": "Not collected"
+  },
+  "run_window": {
+    "started_epoch_ns": 1796647561215339200,
+    "ended_epoch_ns": 1796647571047661400,
+    "elapsed_seconds": 9.832317900001726,
+    "throughput_definition": "100 measured submissions divided by the runner window from first measured HTTP request through completion polling; includes HTTP request work and any consumer completion wait."
+  },
+  "raw_data": "results/replacement-a1/0b3f3baf5d3145e5b9a0495ce38ae862-raw.csv",
+  "metadata": "results/replacement-a1/0b3f3baf5d3145e5b9a0495ce38ae862-metadata.json",
+  "analysis_outputs": [
+    "results/replacement-a1/analysis/benchmark-summary.json",
+    "results/replacement-a1/analysis/benchmark-results.csv",
+    "results/replacement-a1/analysis/latency-distribution.png",
+    "results/replacement-a1/analysis/benchmark-analysis.md"
+  ],
+  "sample_checks": {
+    "raw_rows": 100,
+    "http_202": 100,
+    "consumer_completed": 100,
+    "matching_run_observations": 100,
+    "unique_order_ids": 100,
+    "raw_and_observation_order_ids_match": true,
+    "measured_warmup_rows_in_csv": 0,
+    "extra_observations_in_isolated_file": 6,
+    "extra_observations_explanation": "Five warm-up records have the -warmup run ID; one separate trace/log correlation record has its own evidence run ID. Neither is included in this benchmark's raw CSV or statistics.",
+    "all_timing_formulas_match_raw_timestamps": true,
+    "all_measured_latency_values_positive": true,
+    "all_checks_passed": true
+  },
+  "percentile_method": "Nearest rank: sorted[ceil(p*n)-1]. Standard deviation is sample standard deviation.",
+  "metrics_ns": {
+    "http_latency": {
+      "sample_count": 100,
+      "min": 80062600,
+      "max": 141258400,
+      "mean": 97997924,
+      "p50": 94637650,
+      "p90": 113330400,
+      "p95": 121560100,
+      "p99": 136767200,
+      "sample_standard_deviation": 11654727.414846204
+    },
+    "queueing_delay": {
+      "sample_count": 100,
+      "min": 1108900,
+      "max": 4119100,
+      "mean": 1903647,
+      "p50": 1853700,
+      "p90": 2694100,
+      "p95": 2892100,
+      "p99": 3688300,
+      "sample_standard_deviation": 560125.408478523
+    },
+    "consumer_processing_duration": {
+      "sample_count": 100,
+      "min": 95400,
+      "max": 375100,
+      "mean": 166811,
+      "p50": 154400,
+      "p90": 228700,
+      "p95": 257200,
+      "p99": 350500,
+      "sample_standard_deviation": 53017.3173442776
+    },
+    "end_to_end_async_latency": {
+      "sample_count": 100,
+      "min": 1217300,
+      "max": 4249900,
+      "mean": 2071373,
+      "p50": 2005700,
+      "p90": 2859900,
+      "p95": 3066200,
+      "p99": 3907100,
+      "sample_standard_deviation": 576532.0893685946
+    }
+  },
+  "rates": {
+    "throughput_messages_per_second": 10.170541780385523,
+    "http_success_rate": 1.0,
+    "consumer_completion_rate": 1.0,
+    "message_failure_rate": 0.0,
+    "incomplete_count": 0
+  },
+  "timing_semantics": {
+    "publication_timestamp_source": "AMQP header x-app-published-at-epoch-ns assigned immediately before basic_publish, after connection establishment, topology declaration, body serialization and W3C propagation injection.",
+    "publication_event_meaning": "Application publish-call initiation; not RabbitMQ broker confirmation or durable persistence.",
+    "queueing_delay": "consumer_start_epoch_ns - published_at_epoch_ns.",
+    "consumer_processing_duration": "Consumer-local time.perf_counter_ns completion minus start.",
+    "end_to_end_async_latency": "consumer_completion_epoch_ns - published_at_epoch_ns.",
+    "clock_assumption": "Producer and consumer UTC epoch clocks are sufficiently synchronized. Cross-process timestamp differences can be biased by clock skew.",
+    "limitations": [
+      "The consumer implementation validates the order and supports simulated failure; it does not deliver a real notification.",
+      "This is one low-load A@1 run and does not support comparison against B/C or claims of performance improvement.",
+      "Throughput uses the whole measured runner window, including completion wait."
+    ]
+  },
+  "queue_metrics_after_run": {
+    "management_api_http_status": 200,
+    "checked_at_utc": "2026-12-07T12:47:15.353881+00:00",
+    "order_notifications": {"messages_ready": 0, "messages_unacknowledged": 0, "consumers": 1},
+    "order_notifications.retry.5s": {"messages_ready": 0, "messages_unacknowledged": 0, "consumers": 0},
+    "order_notifications.dlq": {"messages_ready": 1, "messages_unacknowledged": 0, "consumers": 0},
+    "note": "The one ready DLQ message predated the benchmark and was not touched."
+  },
+  "queue_metrics_before_run": {
+    "observation": "Pre-run RabbitMQ Management API safety snapshot before stopping/restarting the consumer; not an atomic snapshot taken immediately before the first measured request.",
+    "order_notifications": {"messages_ready": 0, "messages_unacknowledged": 0, "consumers": 1},
+    "order_notifications.retry.5s": {"messages_ready": 0, "messages_unacknowledged": 0, "consumers": 0},
+    "order_notifications.dlq": {"messages_ready": 1, "messages_unacknowledged": 0, "consumers": 0},
+    "limitation": "The main queue was checked again at consumer startup and showed ready=0, unacknowledged=0, consumers=1 before the benchmark. The full three-queue snapshot after the run is recorded above."
+  }
+}

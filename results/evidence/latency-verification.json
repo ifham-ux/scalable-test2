@@ -1,0 +1,239 @@
+{
+  "status": "PARTIAL: raw arithmetic validated; queue/end-to-end semantics are not valid for publication-based interpretation",
+  "checked_at_utc": "2026-12-07T11:48:44.445459+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7"
+  },
+  "percentile_method": "nearest rank: sorted[ceil(p*n)-1]",
+  "runs": [
+    {
+      "run_id": "4a6f174ec8554dff8b1e4d65f6fbd42f",
+      "scenario_count": 100,
+      "concurrency": 1,
+      "warmup_configured": 5,
+      "elapsed_seconds": 7.92843830000038,
+      "raw_csv": "results\\4a6f174ec8554dff8b1e4d65f6fbd42f-raw.csv",
+      "checks": {
+        "metadata_run_id_matches": true,
+        "row_count_matches_config": true,
+        "all_http_accepted": true,
+        "all_consumers_completed": true,
+        "warmup_excluded": true,
+        "queueing_formula_exact": true,
+        "end_to_end_formula_exact": true,
+        "processing_durations_positive": true,
+        "p95_p99_match_nearest_rank": true
+      },
+      "wall_vs_monotonic_processing_residual_ns": {
+        "max_absolute": 700,
+        "median_absolute": 300.0
+      },
+      "metrics": {
+        "http_latency_ns": {
+          "sample_count": 100,
+          "min": 59465800,
+          "max": 113660600,
+          "mean": 79069846,
+          "median_p50": 77428800.0,
+          "p90": 96629400,
+          "p95": 100875100,
+          "p99": 107193200,
+          "standard_deviation": 13349066.373182822
+        },
+        "queueing_delay_ns": {
+          "sample_count": 100,
+          "min": 11452500,
+          "max": 30699000,
+          "mean": 16258710,
+          "median_p50": 14661650.0,
+          "p90": 22262000,
+          "p95": 24265000,
+          "p99": 28616300,
+          "standard_deviation": 4157649.917740171
+        },
+        "consumer_processing_duration_ns": {
+          "sample_count": 100,
+          "min": 62900,
+          "max": 211900,
+          "mean": 75577,
+          "median_p50": 70450.0,
+          "p90": 84500,
+          "p95": 92000,
+          "p99": 160300,
+          "standard_deviation": 18823.92017373296
+        },
+        "end_to_end_latency_ns": {
+          "sample_count": 100,
+          "min": 11515900,
+          "max": 30797200,
+          "mean": 16334601,
+          "median_p50": 14738050.0,
+          "p90": 22338500,
+          "p95": 24357600,
+          "p99": 28828400,
+          "standard_deviation": 4164076.252891868
+        }
+      }
+    },
+    {
+      "run_id": "f4fff1ecbc71482ba02230ac9f83b4f5",
+      "scenario_count": 100,
+      "concurrency": 1,
+      "warmup_configured": 5,
+      "elapsed_seconds": 7.693406800000048,
+      "raw_csv": "results\\f4fff1ecbc71482ba02230ac9f83b4f5-raw.csv",
+      "checks": {
+        "metadata_run_id_matches": true,
+        "row_count_matches_config": true,
+        "all_http_accepted": true,
+        "all_consumers_completed": true,
+        "warmup_excluded": true,
+        "queueing_formula_exact": true,
+        "end_to_end_formula_exact": true,
+        "processing_durations_positive": true,
+        "p95_p99_match_nearest_rank": true
+      },
+      "wall_vs_monotonic_processing_residual_ns": {
+        "max_absolute": 800,
+        "median_absolute": 300.0
+      },
+      "metrics": {
+        "http_latency_ns": {
+          "sample_count": 100,
+          "min": 59563500,
+          "max": 111934600,
+          "mean": 76751773,
+          "median_p50": 74189850.0,
+          "p90": 94878600,
+          "p95": 98668400,
+          "p99": 106770900,
+          "standard_deviation": 12144594.966193808
+        },
+        "queueing_delay_ns": {
+          "sample_count": 100,
+          "min": 10877400,
+          "max": 30584900,
+          "mean": 15979505,
+          "median_p50": 15188450.0,
+          "p90": 21289900,
+          "p95": 23346700,
+          "p99": 28600300,
+          "standard_deviation": 3733552.877294027
+        },
+        "consumer_processing_duration_ns": {
+          "sample_count": 100,
+          "min": 64200,
+          "max": 128100,
+          "mean": 75986,
+          "median_p50": 71250.0,
+          "p90": 91100,
+          "p95": 103000,
+          "p99": 117600,
+          "standard_deviation": 12285.830057510164
+        },
+        "end_to_end_latency_ns": {
+          "sample_count": 100,
+          "min": 10955900,
+          "max": 30676300,
+          "mean": 16055847,
+          "median_p50": 15263250.0,
+          "p90": 21373300,
+          "p95": 23432800,
+          "p99": 28683400,
+          "standard_deviation": 3737100.737512188
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Cross-process publication/queue/end-to-end delays assume synchronized UTC clocks.",
+    "Consumer processing duration is local time.perf_counter_ns and cannot be exactly reconstructed from epoch timestamps.",
+    "Tail percentiles pooled across repeated identical A@1 runs are descriptive and are not independent workload comparisons."
+  ],
+  "pooled_identical_scenario_sample_count": 200,
+  "throughput": {
+    "per_run_messages_per_second": {
+      "4a6f174ec8554dff8b1e4d65f6fbd42f": 12.612824394432787,
+      "f4fff1ecbc71482ba02230ac9f83b4f5": 12.998142773367888
+    },
+    "pooled_messages_per_second": 12.802585016029543,
+    "aggregation": "sum of messages divided by sum of independent run elapsed windows"
+  },
+  "pooled_metrics": {
+    "http_latency_ns": {
+      "sample_count": 200,
+      "min": 59465800,
+      "max": 113660600,
+      "mean": 77910809.5,
+      "median_p50": 74980550.0,
+      "p90": 96121700,
+      "p95": 100813400,
+      "p99": 107193200,
+      "standard_deviation": 12781869.295466594
+    },
+    "queueing_delay_ns": {
+      "sample_count": 200,
+      "min": 10877400,
+      "max": 30699000,
+      "mean": 16119107.5,
+      "median_p50": 14937450.0,
+      "p90": 21352600,
+      "p95": 23664400,
+      "p99": 28616300,
+      "standard_deviation": 3943838.9673509398
+    },
+    "consumer_processing_duration_ns": {
+      "sample_count": 200,
+      "min": 62900,
+      "max": 211900,
+      "mean": 75781.5,
+      "median_p50": 70750.0,
+      "p90": 86900,
+      "p95": 97900,
+      "p99": 128100,
+      "standard_deviation": 15856.016968980672
+    },
+    "end_to_end_latency_ns": {
+      "sample_count": 200,
+      "min": 10955900,
+      "max": 30797200,
+      "mean": 16195224,
+      "median_p50": 15006400.0,
+      "p90": 21428100,
+      "p95": 23749200,
+      "p99": 28828400,
+      "standard_deviation": 3948872.387159956
+    }
+  },
+  "pooled_p95_p99_ns": {
+    "http_latency_ns": {
+      "p95": 100813400,
+      "p99": 107193200
+    },
+    "queueing_delay_ns": {
+      "p95": 23664400,
+      "p99": 28616300
+    },
+    "consumer_processing_duration_ns": {
+      "p95": 97900,
+      "p99": 128100
+    },
+    "end_to_end_latency_ns": {
+      "p95": 23749200,
+      "p99": 28828400
+    }
+  },
+  "warmup_result_note": "Raw CSV order IDs contain only measured -m- requests. Warm-up observations remain in the JSONL file but are not included in the raw CSV statistics.",
+  "raw_validation_status": "PASS",
+  "measurement_semantics": {
+    "published_at_epoch_ns_is_actual_publish_time": false,
+    "reason": "The timestamp is assigned while building the order in create_order(), before publish_order() opens a RabbitMQ connection and declares topology. Queueing and end-to-end values therefore include pre-publish connection/topology time.",
+    "http_latency_valid": true,
+    "consumer_processing_duration_valid": true,
+    "queueing_delay_valid_for_pure_broker_queue_wait": false,
+    "end_to_end_valid_from_actual_publish": false,
+    "replacement_benchmark_run": false,
+    "reason_not_replaced": "Assignment instructions require permission before running a replacement benchmark."
+  }
+}

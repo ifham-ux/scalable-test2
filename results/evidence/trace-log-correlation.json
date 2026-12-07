@@ -1,0 +1,65 @@
+{
+  "status": "PARTIAL: consumer completion JSONL trace ID matches Jaeger; stdout JsonFormatter line was not captured from the already-running consumer process.",
+  "checked_at_utc": "2026-12-07T11:41:21.234246+00:00",
+  "run_id": "evidence-f6bccc322f944862b40674f307407219",
+  "order_id": "trace-log-e483bab35f904ea1aa9ef94cbca52d15",
+  "consumer_jsonl_path": "results\\consumer-observations.jsonl",
+  "stdout_json_log_captured": false,
+  "http": {
+    "status_code": 202,
+    "body": {
+      "order_id": "trace-log-e483bab35f904ea1aa9ef94cbca52d15",
+      "status": "accepted"
+    }
+  },
+  "consumer_completion_jsonl_record": {
+    "order_id": "trace-log-e483bab35f904ea1aa9ef94cbca52d15",
+    "run_id": "evidence-f6bccc322f944862b40674f307407219",
+    "published_at_epoch_ns": 1796643681240730300,
+    "consumer_start_epoch_ns": 1796643681265919900,
+    "consumer_completion_epoch_ns": 1796643681266167200,
+    "consumer_processing_duration_ns": 246900,
+    "trace_id": "8b68436bf9e693d22a49f10d81b919d5",
+    "status": "completed"
+  },
+  "jaeger": {
+    "trace_id": "8b68436bf9e693d22a49f10d81b919d5",
+    "spans": [
+      {
+        "trace_id": "8b68436bf9e693d22a49f10d81b919d5",
+        "span_id": "884577f7090bc219",
+        "parent_span_id": "f5cdd65fb16bc9a9",
+        "name": "process_notification",
+        "service_name": "notification-service",
+        "span_kind": "consumer"
+      },
+      {
+        "trace_id": "8b68436bf9e693d22a49f10d81b919d5",
+        "span_id": "e72a7c65f2d2833c",
+        "parent_span_id": null,
+        "name": "POST /orders",
+        "service_name": "order-service",
+        "span_kind": "server"
+      },
+      {
+        "trace_id": "8b68436bf9e693d22a49f10d81b919d5",
+        "span_id": "f5cdd65fb16bc9a9",
+        "parent_span_id": "e72a7c65f2d2833c",
+        "name": "publish_order_created",
+        "service_name": "order-service",
+        "span_kind": "producer"
+      }
+    ]
+  },
+  "trace_id_match_consumer_jsonl_vs_jaeger": true,
+  "consumer_span_id": "884577f7090bc219",
+  "expected_spans": {
+    "server": true,
+    "producer": true,
+    "consumer": true
+  },
+  "parent_relationships": {
+    "producer_child_of_server": true,
+    "consumer_child_of_producer": true
+  }
+}

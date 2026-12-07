@@ -1,0 +1,32 @@
+Latency verification
+Status: PARTIAL: raw arithmetic validated; queue/end-to-end semantics are not valid for publication-based interpretation
+Runs checked: 2
+Pooled sample count: 200
+Percentile method: nearest rank: sorted[ceil(p*n)-1]
+
+Pooled observed tail values (nanoseconds):
+http_latency_ns: P95=100813400, P99=107193200
+queueing_delay_ns: P95=23664400, P99=28616300
+consumer_processing_duration_ns: P95=97900, P99=128100
+end_to_end_latency_ns: P95=23749200, P99=28828400
+
+Run 4a6f174ec8554dff8b1e4d65f6fbd42f: n=100, concurrency=1, warmup=5, elapsed=7.92843830000038 s
+Checks: {'metadata_run_id_matches': True, 'row_count_matches_config': True, 'all_http_accepted': True, 'all_consumers_completed': True, 'warmup_excluded': True, 'queueing_formula_exact': True, 'end_to_end_formula_exact': True, 'processing_durations_positive': True, 'p95_p99_match_nearest_rank': True}
+P95/P99: {'http_latency_ns': (100875100, 107193200), 'queueing_delay_ns': (24265000, 28616300), 'consumer_processing_duration_ns': (92000, 160300), 'end_to_end_latency_ns': (24357600, 28828400)} ns
+Maximum absolute wall/monotonic duration residual: 700 ns
+
+Run f4fff1ecbc71482ba02230ac9f83b4f5: n=100, concurrency=1, warmup=5, elapsed=7.693406800000048 s
+Checks: {'metadata_run_id_matches': True, 'row_count_matches_config': True, 'all_http_accepted': True, 'all_consumers_completed': True, 'warmup_excluded': True, 'queueing_formula_exact': True, 'end_to_end_formula_exact': True, 'processing_durations_positive': True, 'p95_p99_match_nearest_rank': True}
+P95/P99: {'http_latency_ns': (98668400, 106770900), 'queueing_delay_ns': (23346700, 28600300), 'consumer_processing_duration_ns': (103000, 117600), 'end_to_end_latency_ns': (23432800, 28683400)} ns
+Maximum absolute wall/monotonic duration residual: 800 ns
+
+Throughput by run: {'4a6f174ec8554dff8b1e4d65f6fbd42f': 12.612824394432787, 'f4fff1ecbc71482ba02230ac9f83b4f5': 12.998142773367888}
+Aggregate rate over summed run windows: 12.802585016029543 messages/s.
+Raw CSV order IDs contain only measured -m- requests. Warm-up observations remain in the JSONL file but are not included in the raw CSV statistics.
+Queueing delay = consumer_start_epoch_ns - published_at_epoch_ns.
+End-to-end = consumer_completion_epoch_ns - published_at_epoch_ns.
+Code inspection: the publication timestamp is taken before RabbitMQ connection/topology work, so queueing/end-to-end include pre-publish overhead.
+Consumer processing duration uses local perf_counter_ns; wall-clock cross-check is approximate due to separate clock reads.
+The consumer's current process_order is a validation stub, not real notification delivery.
+Environment: Windows-11-10.0.26200-SP0, Python 3.14.7
+No replacement benchmark run was performed.

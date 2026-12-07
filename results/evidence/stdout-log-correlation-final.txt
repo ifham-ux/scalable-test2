@@ -1,0 +1,24 @@
+Live consumer stdout JSON to Jaeger correlation
+Status: PASS
+Checked at: 2026-12-07T12:45:48.397669+00:00
+Order ID: trace-log-66b1e14f1a6d4011af9185fab292770d
+Run ID: evidence-df9631d985544ea38ecb85c9be3bcf11
+HTTP result: 202 Accepted
+
+Captured consumer stdout trace_id: c23028d256afb6f440af7af2d50ffd16
+Jaeger trace ID: c23028d256afb6f440af7af2d50ffd16
+Exact match: yes
+Captured consumer stdout span_id: 9aa88a613de4d70c
+Jaeger process_notification span ID: 9aa88a613de4d70c
+Exact match: yes
+
+Jaeger spans:
+- SERVER POST /orders; order-service; span 59301e9ed1bcb1c0; no parent.
+- PRODUCER publish_order_created; order-service; span 1d8f215dcd5523e7; parent 59301e9ed1bcb1c0.
+- CONSUMER process_notification; notification-service; span 9aa88a613de4d70c; parent 1d8f215dcd5523e7.
+
+The stdout process was a controlled consumer started with stdout redirected to consumer-stdout-final.jsonl. Its completion observation was captured separately in consumer-observations-final.jsonl. The correlation tool read both records and the Jaeger Query API trace. The exact raw stdout line is in consumer-stdout-final.jsonl and duplicated as a JSON string in stdout-log-correlation-final.json.
+
+The previous consumer was restarted only after observing main queue ready=0 and unacknowledged=0, retry queue empty, and no activity on the shared DLQ. The main queue is durable. Its pre-existing DLQ message was not touched. After restart, RabbitMQ showed one controlled consumer.
+
+Evidence: stdout-log-correlation-verified.json, stdout-log-correlation-verified.txt, trace-verification-final.json.
